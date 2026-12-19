@@ -25,6 +25,10 @@
 # fixing the spreadsheet the meeting was about, so technically I attended
 # the problem." Diligence-backfire mechanism with a wordplay turn; strong,
 # but reads slightly more written than spoken next to B's scene.
+#
+# Submit-turn review (19 Dec): read aloud, B lands in one breath and the
+# last two words carry the laugh; A needs the listener to unpack
+# "attended the problem" before it pays off. B ships unchanged.
 import os
 
 ENTRY = (
@@ -40,6 +44,11 @@ def main() -> None:
         raise ValueError("entry must not be only whitespace")
     if "\n" in ENTRY:
         raise ValueError("entry must be a single line")
+    # One sentence only: exactly one sentence-ending mark, at the end.
+    if ENTRY[-1] not in ".!?":
+        raise ValueError("entry must end with sentence punctuation")
+    if sum(ENTRY.count(mark) for mark in ".!?") != 1:
+        raise ValueError("entry must be exactly one sentence")
     words = ENTRY.split()
     if len(words) > 20:
         raise ValueError(f"entry must be at most 20 words, got {len(words)}")
